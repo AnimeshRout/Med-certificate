@@ -39,3 +39,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local study and helper files (not part of app)
+interview_prep.html
+make_pdf.py
+*.pdf
+AGENTS.md
+INTERVIEW_PREP.md
+
