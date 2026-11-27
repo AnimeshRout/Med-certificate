@@ -29,8 +29,6 @@
 | **Unused JavaScript** | **562 KiB** | **559 KiB** | **0 KiB** (Server-rendered) |
 | **Console Errors in DevTools** | **19 errors / 12 warnings** | **53 errors / 3 issues** | **0 errors** (Clean console) |
 
-![Baseline Comparison Table](docs/screenshots/lighthouse-comparison-table.jpg)
-
 ---
 
 ### Brand 1: DrCertificate (drcertificate.com)
@@ -40,9 +38,9 @@
    - **Impact**: Google's Core Web Vitals threshold for "Poor" is > 4.0s. A 12.7s mobile LCP causes massive user drop-off before the hero section even finishes rendering on 3G/4G connections.
    - **Root Cause**: Render-blocking external assets, unoptimized hero layout shifts, and heavy uncompiled client bundles.
    - **Screenshots**:
-     - ![DrCertificate Lighthouse Mobile 63](docs/screenshots/drcert-lighthouse-mobile-63.jpg)
-     - ![DrCertificate 12.7s LCP Metric](docs/screenshots/drcert-lcp-12-7s.jpg)
-     - ![DrCertificate 562 KiB Unused JavaScript](docs/screenshots/drcert-unused-js-562kib.jpg)
+     - ![DrCertificate Lighthouse Mobile 63](docs/screenshots/drcert-lighthouse-mobile-63.png)
+     - ![DrCertificate 12.7s LCP Metric](docs/screenshots/drcert-lcp-12-7s.png)
+     - ![DrCertificate 562 KiB Unused JavaScript](docs/screenshots/drcert-unused-js-562kib.png)
 
 2. **Accessibility & Landmark Violations (Score 78)**
    - **Evidence**: Lighthouse Accessibility score: **78/100**. Specific audit flags:
@@ -52,7 +50,7 @@
      - Low color contrast on muted helper text (`#94A3B8` on white background = 2.8:1, failing WCAG AA 4.5:1 requirement).
    - **Impact**: Screen reader users and keyboard-only navigators cannot independently navigate or submit an application.
    - **Screenshots**:
-     - ![DrCertificate Accessibility Audit Violations](docs/screenshots/drcert-accessibility-issues.jpg)
+     - ![DrCertificate Accessibility Audit Violations](docs/screenshots/drcert-accessibility-issues.png)
 
 3. **Ambiguous Conversion Messaging, Missing SEO Meta & 21 Console Errors**
    - **Evidence**:
@@ -60,8 +58,7 @@
      - Chrome DevTools reveals **21 unhandled console errors and 12 warnings** logged during initial load from tracking snippets and failed third-party resources.
      - Lighthouse SEO flagged *"Document does not have a meta description"*.
    - **Screenshots**:
-     - ![DrCertificate 21 Console Errors](docs/screenshots/drcert-console-errors-21.jpg)
-     - ![DrCertificate Missing Meta Description SEO](docs/screenshots/drcert-seo-missing-meta.jpg)
+     - ![DrCertificate 21 Console Errors](docs/screenshots/drcert-console-errors-21.png)
 
 ---
 
@@ -71,23 +68,22 @@
    - **Evidence**: Chrome DevTools console records **53 unhandled exceptions** immediately on page load (`❌ 53`), primarily originating from a misconfigured third-party chat widget script (`Lyra` / socket timeout) and external marketing tracking pixels.
    - **Impact**: Degrades Total Blocking Time (TBT), causes unpredictable UI freezes on mobile, and erodes patient trust on a medical platform where security and stability are paramount.
    - **Screenshots**:
-     - ![GetMedicalCertificate 53 Console Errors](docs/screenshots/gmc-console-errors-53.jpg)
+     - ![GetMedicalCertificate 53 Console Errors](docs/screenshots/gmc-console-errors-53.png)
 
 2. **Severe Mobile LCP (3.3s) & Heavy Unused JavaScript Bloat (559 KiB)**
    - **Evidence**: Lighthouse Mobile audit shows an overall Performance score of **83/100**, an LCP of **3.3 seconds**, Speed Index of **3.2s**, and **559 KiB of unused JavaScript** loaded on the initial route (plus 5.6s of main thread work).
    - **Impact**: Exceeds Google's recommended 2.5s LCP threshold. Mobile patients waste cellular data downloading bundles that never execute on the homepage.
    - **Screenshots**:
-     - ![GetMedicalCertificate Lighthouse Mobile 83](docs/screenshots/gmc-lighthouse-mobile-83.jpg)
-     - ![GetMedicalCertificate 3.3s LCP](docs/screenshots/gmc-lcp-3-3s.jpg)
-     - ![GetMedicalCertificate 559 KiB Unused JS](docs/screenshots/gmc-unused-js-559kib.jpg)
+     - ![GetMedicalCertificate Lighthouse Mobile 83](docs/screenshots/gmc-lighthouse-mobile-83.png)
+     - ![GetMedicalCertificate 3.3s LCP](docs/screenshots/gmc-lcp-3-3s.png)
+     - ![GetMedicalCertificate 559 KiB Unused JS](docs/screenshots/gmc-unused-js-559kib.png)
 
 3. **Critical Medical Disclaimer Placement & Accessibility Failures**
    - **Evidence**:
      - Lighthouse Accessibility score: **78/100** (*"Buttons do not have an accessible name"*, *"frame or iframe elements do not have a title"*, missing keyboard focus rings).
      - Clinical safety issue: The vital emergency disclaimer sentence (*"If you have chest pain, severe breathlessness or acute trauma, dial 112 or visit an emergency room immediately"*) was buried at the bottom of the footer instead of being prominently accessible near conversion points.
    - **Screenshots**:
-     - ![GetMedicalCertificate Accessibility Issues](docs/screenshots/gmc-accessibility-issues.jpg)
-     - ![GetMedicalCertificate Desktop 99 Baseline](docs/screenshots/gmc-desktop-lighthouse-99.jpg)
+     - ![GetMedicalCertificate Accessibility Issues](docs/screenshots/gmc-accessibility-issues.png)
 
 ---
 
